@@ -6,6 +6,7 @@ const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
   display: "swap",
+  weight: ["400", "600", "700", "800"],
 });
 
 const dmSans = DM_Sans({
@@ -16,18 +17,24 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Estética Premium Auto Care | O brilho que seu carro merece",
-  description: "Especialistas em Vitrificação, Polimento e Higienização Detalhada para carros de luxo e entusiastas automotivos.",
-  keywords: "estética automotiva, vitrificação, polimento, higienização, auto care premium",
+  description:
+    "Especialistas em Vitrificação, Polimento Técnico e Higienização Detalhada. Cuidamos do seu carro com produtos certificados e mão de obra de elite.",
+  keywords:
+    "estética automotiva, vitrificação de pintura, polimento, higienização, auto care premium",
+  openGraph: {
+    title: "Estética Premium Auto Care",
+    description: "O brilho que seu carro merece.",
+    type: "website",
+    locale: "pt_BR",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${syne.variable} ${dmSans.variable}`}>
-      <body className="antialiased bg-brand-black text-white">
+      <body className="antialiased">
         {children}
       </body>
     </html>
