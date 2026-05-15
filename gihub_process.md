@@ -11,6 +11,7 @@ Fazer o primeiro commit: git commit -m "Initial commit"
 Passo 2: Enviar para o GitHub
 Vá ao seu GitHub e crie um Novo Repositório (New).
 Dê um nome e clique em Create repository (não precisa marcar README ou License se já tiver no PC).
+
 No seu computador, copie os comandos que o GitHub mostrar para "push an existing repository":
 powershell
 git remote add origin https://github.com/SEU_USUARIO/NOME_DO_REPO.git
@@ -18,11 +19,14 @@ git branch -M main
 git push -u origin main
 Passo 3: Conectar na Netlify (Configuração Única)
 Faça login na Netlify.
+
 Clique em Add new site > Import an existing project.
+
 Escolha GitHub. Na primeira vez, você precisará autorizar a Netlify a acessar seus repositórios.
 Selecione o projeto desejado.
 Configurações de Build:
 Framework: A Netlify detecta automaticamente (Next.js, Vite, React, etc.).
+
 Build Command: Geralmente npm run build.
 Publish Directory: .next, dist ou out (depende do framework).
 Variáveis de Ambiente: Se o seu projeto usa Supabase ou APIs externas, clique em Environment variables e adicione as chaves (ex: NEXT_PUBLIC_SUPABASE_URL).

@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export function useScrollReveal(options = {}) {
+interface ScrollRevealOptions extends IntersectionObserverInit {
+  triggerOnce?: boolean;
+}
+
+export function useScrollReveal(options: ScrollRevealOptions = {}) {
   const [isVisible, setIsVisible] = useState(false);
   const elementRef = useRef(null);
 
