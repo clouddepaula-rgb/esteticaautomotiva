@@ -32,7 +32,7 @@ export default function About() {
           {/* Main image */}
           <div style={{ borderRadius: 'var(--radius-card)', overflow: 'hidden', aspectRatio: '3/4', position: 'relative', border: '1px solid var(--color-brand-border)' }}>
             <Image
-              src="https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?q=80&w=1000&auto=format&fit=crop"
+              src="/assets/images/about_detailer.png"
               alt="Técnico de estética automotiva aplicando vitrificação"
               fill
               style={{ objectFit: 'cover' }}

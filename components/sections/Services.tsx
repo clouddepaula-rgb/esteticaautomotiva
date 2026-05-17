@@ -2,6 +2,7 @@
 
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Shield, Droplet, Sparkles, Leaf, Wrench, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 
 const services = [
   {
@@ -9,7 +10,7 @@ const services = [
     title: 'Vitrificação de Pintura',
     description: 'Proteção nanométrica com dureza 9H. Brilho intenso, repelência a água e proteção contra micro-riscos por até 3 anos.',
     tag: 'Mais Popular',
-    image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=800&auto=format&fit=crop',
+    image: '/assets/images/vitrificacao.png',
   },
   {
     icon: Droplet,
@@ -103,11 +104,12 @@ function ServiceCard({ service, delay }: { service: typeof services[0]; delay: n
     >
       {/* Card Image */}
       <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
-        <img
+        <Image
           src={service.image}
           alt={service.title}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
-          loading="lazy"
+          fill
+          style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
+          className="service-img"
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, var(--color-brand-card) 5%, transparent 70%)' }} />
         {service.tag && (

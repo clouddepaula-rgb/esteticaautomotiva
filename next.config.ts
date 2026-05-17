@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
-          // Bloqueia Clickjacking
-          { key: 'X-Frame-Options', value: 'DENY' },
+          // Permite ser exibido no portfólio Connecx (substituindo o DENY que bloqueava)
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           // Impede MIME-type sniffing
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           // Força HTTPS
@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Limita acesso a APIs do browser (camera, mic, geo)
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
-          // Content Security Policy
+          // Content Security Policy atualizada para permitir embedding
           {
             key: 'Content-Security-Policy',
             value: [
@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https://images.unsplash.com https://plus.unsplash.com",
               "connect-src 'self' https://*.supabase.co",
+              // Permite que o site seja emoldurado pelo connecx e netlify
+              "frame-ancestors 'self' https://connecx.com.br https://*.netlify.app",
             ].join('; '),
           },
         ],

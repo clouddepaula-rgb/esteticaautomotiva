@@ -1,6 +1,7 @@
 'use client';
 
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import Image from 'next/image';
 
 const galleryItems = [
   {
@@ -107,11 +108,12 @@ function GalleryItem({ item, delay, index }: { item: typeof galleryItems[0]; del
         if (img) img.style.transform = 'scale(1)';
       }}
     >
-      <img
+      <Image
         src={item.src}
         alt={item.label}
-        loading="lazy"
-        style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+        fill
+        style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
+        className="gallery-img"
       />
       {/* Dark base overlay */}
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(8,8,8,0.7) 0%, transparent 60%)' }} />
