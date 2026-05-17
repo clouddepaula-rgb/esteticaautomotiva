@@ -13,8 +13,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
-          // Permite ser exibido no portfólio Connecx (substituindo o DENY que bloqueava)
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // Permite ser exibido no portfólio Connecx delegando controle para o frame-ancestors no CSP
           // Impede MIME-type sniffing
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           // Força HTTPS
@@ -34,7 +33,7 @@ const nextConfig: NextConfig = {
               "img-src 'self' data: https://images.unsplash.com https://plus.unsplash.com",
               "connect-src 'self' https://*.supabase.co",
               // Permite que o site seja emoldurado pelo connecx e netlify
-              "frame-ancestors 'self' https://connecx.com.br https://*.netlify.app",
+              "frame-ancestors 'self' https://connecx.com.br https://*.connecx.com.br http://localhost:* https://*.netlify.app",
             ].join('; '),
           },
         ],
